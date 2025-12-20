@@ -11,7 +11,7 @@ const port = process.env.PORT || 5000 ;
 app.use(express.json());
 
 app.use(cors({
-  origin: "http://project-1-woad-phi.vercel.app",
+  origin: "https://project-1-woad-phi.vercel.app",
   credentials: true,
 }));
 
