@@ -7,7 +7,7 @@ import Subscriber from "../models/SubscribeModel.js";
 
 export async function saveContactForm(req, res) {
     const {name, mobileNumber, city, email} = req.body;
-
+    console.log(req.body)
     try {
         if(!name || !mobileNumber || !city || !email) {
             return res.json({
@@ -30,6 +30,10 @@ export async function saveContactForm(req, res) {
             message: e.message
         })
     }
+    // naam thoda alag bhi rakh sakte ho bas manage kr lena baad me 
+    // 2. Cloudinary website pe id bnao
+    // 3. whatsapp pe send kr rha hu install krna backend me 
+    
 }
 
 export async function getContacts(req, res) {
@@ -51,6 +55,7 @@ export async function getContacts(req, res) {
 }
 
 export async function addSubscriber(req, res) {
+    // console.log(req)
     const {email} = req.body;
 
     try {
@@ -65,7 +70,7 @@ export async function addSubscriber(req, res) {
     } catch (error) {
         return res.json({
             success: false,
-            message: e.message
+            message: error.message
         })
     }
 }
@@ -78,7 +83,7 @@ export async function getSubscribers(req, res) {
 
         return res.json({
             success: true,
-            subscribers: subscribers
+            data: subscribers
         })
     } catch (error) {
         return res.json({
@@ -90,7 +95,8 @@ export async function getSubscribers(req, res) {
 
 export async function addClient(req, res){
   try {
-    const { name, description, designation } = req.body;
+      console.log(req.file);
+      const { name, description, designation } = req.body;
 
     if (!req.file || !name || !description || !designation) {
       return res.json({
@@ -179,6 +185,10 @@ export async function uploadProject(req, res) {
 export async function getProjects(req, res) {
     try{
         const projects = await Project.find().sort({createdAt: -1});
+        return res.json({
+            success: true,
+            data: projects
+        })
     }catch(err) {
         return res.json({
             success: false,

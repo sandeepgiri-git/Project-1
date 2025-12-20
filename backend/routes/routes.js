@@ -12,10 +12,11 @@ const router = express.Router();
 //   });
 // });
 
+// router.post('/addclient', addClient);
 router.post('/addclient', upload.single("image"), addClient);
 router.post('/addproject', upload.single("image"), uploadProject);
 
-router.post('/contactform', saveContactForm);
+router.post('/addcontactform', saveContactForm);
 router.post('/addsubscriber', addSubscriber);
 
 router.get('/getclients', getClients);
